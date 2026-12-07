@@ -1,0 +1,13 @@
+{
+  "name": "rock-gold-nfc-card",
+  "private": true,
+  "type": "module",
+  "description": "Print files for the Rock Gold Trading NFC card (front + back).",
+  "scripts": {
+    "build": "node build-card.mjs"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^24.0.0",
+    "qrcode": "^1.5.4"
+  }
+}

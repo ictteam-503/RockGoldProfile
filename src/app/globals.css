@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+/*
+ * Rock Gold Trading design tokens.
+ * Colours sampled directly from the original company profile PDF.
+ */
+@theme {
+  --color-brand: #8e2029;
+  --color-brand-dark: #6f1820;
+  --color-brand-light: #b13a44;
+  --color-paper: #fbfaf6;
+  --color-stone: #f1f0eb;
+  --color-ink: #171717;
+  /* #777777 from the brief, darkened slightly so body copy meets WCAG AA on paper */
+  --color-muted: #66655f;
+  --color-line: #dcdad2;
+  --color-line-strong: #bdbab0;
+
+  --font-display: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-space-mono), ui-monospace, monospace;
+
+  --breakpoint-xs: 30rem;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-paper);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--color-brand);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+  }
+
+  [data-surface="brand"] :focus-visible {
+    outline-color: var(--color-paper);
+  }
+
+  /* Offset anchor targets so the sticky header never covers headings. */
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+}
+
+@layer components {
+  .container-page {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 80rem;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container-page {
+      padding-inline: 3rem;
+    }
+  }
+
+  .label-mono {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  /* Subtle blueprint grid used on burgundy surfaces */
+  .bg-blueprint {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+}
