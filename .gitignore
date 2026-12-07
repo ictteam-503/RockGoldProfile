@@ -42,3 +42,6 @@ next-env.d.ts
 
 # NFC card generator
 design/**/node_modules
+
+# Claude Code local config
+/.claude/
